@@ -225,14 +225,16 @@ if ($hour < 12) {
         </div>
 
 
+<<<<<<< HEAD
+        <!-- CHECK-IN -->
+        <!-- CHECK-IN -->
+<div class="dashboardCard checkinCard">
+=======
         <!-- DAILY CHECK-IN -->
         <div class="dashboardCard checkinCard">
+>>>>>>> aab9110b206c75e364b9a9ab39b366f57d7254aa
 
-            <div class="cardHeader">
-                <div>
-                    <p>Daily Check-in</p>
-                    <h2>How was your day?</h2>
-                </div>
+    <?php if ($alreadyCheckedIn): ?>
 
                 <?php if (!$alreadyCheckedIn) { ?>
                     <!-- Not checked in yet: show the button -->
@@ -271,6 +273,33 @@ if ($hour < 12) {
             <?php } ?>
 
         </div>
+
+        <?php if (!empty($dailyCheckinsResults[0]['note'])): ?>
+            <p class="checkinNote">
+                "<?= htmlspecialchars($dailyCheckinsResults[0]['note']) ?>"
+            </p>
+        <?php endif; ?>
+
+    <?php else: ?>
+
+        <div class="cardHeader">
+            <div>
+                <p>Daily Check-in</p>
+                <h2>How was your day?</h2>
+            </div>
+        </div>
+
+        <p>
+            You haven't completed your daily check-in yet.
+        </p>
+
+        <a href="dailyCheckin.php" class="checkinButton">
+            Go to Daily Check-in
+        </a>
+
+    <?php endif; ?>
+
+</div>
 
 
         <!-- ACTIVE GOALS (max 3 shown) -->

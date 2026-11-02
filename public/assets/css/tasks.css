@@ -331,3 +331,113 @@ display: none;
   position: absolute;
   display: block;
 }
+
+/* ============================
+   HABIT CONTENT
+   ============================ */
+
+.habitContent {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 0 2rem;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.habitNav {
+    padding: 2rem 0 1rem;
+}
+
+.habitStats {
+    padding: 0;
+}
+
+.habits {
+    padding: 2.5rem 0;
+}
+
+/* ============================
+   HABIT GRAPH
+   ============================ */
+
+.habitGraph {
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin: 25px 0;
+    border: 1px solid #e2e4e9;
+}
+
+.habitGraphHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.habitGraphHeader h2 {
+    margin: 0 0 5px;
+}
+
+.habitGraphHeader p {
+    margin: 0;
+    color: #6b6b7a;
+}
+
+.habitGraphHeader select {
+    padding: 10px;
+    border: 1px solid #e2e4e9;
+    border-radius: 8px;
+}
+
+.habitGraphContainer {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+}
+
+/* Content naast de sidebar */
+.habitNav,
+.habitStats,
+.habits,
+.habitGraph {
+    margin-left: 15rem;
+    box-sizing: border-box;
+}
+
+/* Ruimte rondom de content */
+.habitNav {
+    padding: 2rem 2rem 1rem;
+}
+
+.habitStats {
+    padding: 0 2rem;
+}
+
+.habits {
+    padding: 2.5rem 2rem;
+}
+
+.habitGraph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0 25px 15rem;
+    padding: 25px;
+    width: calc(100% - 20rem);
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-left: 17rem;
+}
+
+.habitGraphContainer {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}

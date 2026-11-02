@@ -1,6 +1,7 @@
+
 <?php
 
-Class Habits
+class Habits
 {
     private PDO $pdo;
 
@@ -28,19 +29,28 @@ Class Habits
         $this->uploadHabit($userid, $title, $description, $frequency, $iconChoice, $created_at);
     }
 
+    // Add a notification to the session
+    private function addNotification(string $type, string $message): void
+    {
+        $_SESSION['notifications'][] = [
+            'type' => $type,
+            'message' => $message
+        ];
+    }
+
     // Validate the habit input
     public function validateHabit($title, $description, $frequency)
     {
         // Check if the frequency is too high
         if ($frequency > 8) {
-            $_SESSION['notificationMessage'][] = "Frequency is te hoog";
+            $this->addNotification('warning', 'Frequency is te hoog');
             header("Location: tasks.php");
             exit();
         }
 
         // Check if the frequency is too low
         if ($frequency < 1) {
-            $_SESSION['notificationMessage'][] = "Frequency is te laag";
+            $this->addNotification('warning', 'Frequency is te laag');
             header("Location: tasks.php");
             exit();
         }
@@ -49,25 +59,28 @@ Class Habits
     // Insert a new habit into the database
     public function uploadHabit($userid, $title, $description, $frequency, $iconChoice, $created_at)
     {
-        $sql = "INSERT INTO habits (user_id, title, description, frequency, icon, created_at) VALUES (?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO habits (user_id, title, description, frequency, icon, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)";
+
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$userid, $title, $description, $frequency, $iconChoice, $created_at]);
 
         // Show a success notification
-        $_SESSION['notificationMessage'][] = "Habit is gemaakt";
+        $this->addNotification('success', 'Habit succesvol aangemaakt');
     }
 
     // Get all habits that belong to the current user
     public function getHabits($userid)
     {
-        $sql = "SELECT id, title, description, frequency, icon FROM habits WHERE user_id = ?";
+        $sql = "SELECT id, title, description, frequency, icon
+                FROM habits
+                WHERE user_id = ?";
+
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$userid]);
 
         // Retrieve all habits as an associative array
-        $habits = $stmt->fetchALL(PDO::FETCH_ASSOC);
-
-        return $habits;
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // Delete a habit from the database
@@ -78,14 +91,15 @@ Class Habits
         $stmt->execute([$habit_id]);
 
         // Show a success notification
-        $_SESSION['notificationMessage'][] = "Habit is verwijderd";
+        $this->addNotification('success', 'Habit succesvol verwijderd');
     }
 
     // Check if a habit log already exists for a specific date
     public function findHabit($habit_id, $habit_date)
     {
-        $sql = "SELECT log_date FROM habit_logs 
-        WHERE habit_id = ? AND log_date = ?";
+        $sql = "SELECT log_date
+                FROM habit_logs
+                WHERE habit_id = ? AND log_date = ?";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$habit_id, $habit_date]);
@@ -106,7 +120,7 @@ Class Habits
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([$habit_id, $habit_date]);
 
-            $_SESSION['notificationMessage'][] = "Habit is gelogd";
+            $this->addNotification('success', 'Habit succesvol afgevinkt');
 
         // If the habit is already completed, remove the habit log
         } else {
@@ -114,7 +128,7 @@ Class Habits
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([$habit_id, $habit_date]);
 
-            $_SESSION['notificationMessage'][] = "Habitlog is verwijderd";
+            $this->addNotification('success', 'Habit afvinken ongedaan gemaakt');
         }
     }
 
@@ -126,26 +140,45 @@ Class Habits
 
         // Return the default class if the habit is not completed
         if ($completedHabit === false) {
-            return $class = "dayCircle";
+            return "dayCircle";
+        }
 
         // Return the completed class if the habit is completed
-        } else {
-            return $class = "dayCircle done";
-        }
+        return "dayCircle done";
     }
 
-    public function getCompletedHabitCount($userid) {
-        // Returns the number of rows - from habit logs and use habits to get habits.id where habits.user_id = ?
+    // Get the total number of completed habits for the current user
+    public function getCompletedHabitCount($userid)
+    {
         $sql = "SELECT COUNT(*)
-        FROM habit_logs
-        JOIN habits ON habit_logs.habit_id = habits.id
-        WHERE habits.user_id = ?;";
+                FROM habit_logs
+                JOIN habits ON habit_logs.habit_id = habits.id
+                WHERE habits.user_id = ?";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$userid]);
-        //Gebruik fetchColumn want geeft maar een waade terug en anders heb je een arraymmet fetch
+
+        // Return the number of completed habit logs
         return $stmt->fetchColumn();
     }
+
+function getWeeklyHabitProgress($userid) {
+    $sql = "SELECT habit_logs.habit_id, habit_logs.log_date
+            FROM habit_logs
+            JOIN habits ON habit_logs.habit_id = habits.id
+            WHERE habits.user_id = ?
+            AND habit_logs.log_date >= ?
+            AND habit_logs.log_date <= ?";
+
+    $stmt = $this->pdo->prepare($sql);
+
+    $monday = date('Y-m-d', strtotime('monday this week'));
+    $sunday = date('Y-m-d', strtotime('sunday this week'));
+
+    $stmt->execute([$userid, $monday, $sunday]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 }
 
 ?>

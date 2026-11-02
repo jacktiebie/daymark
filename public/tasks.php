@@ -23,6 +23,38 @@ $habitsNumber = count($habits);
 //get completed habit logs row count
 $habitLogCount = $habitModel->getCompletedHabitCount($userid);
 
+$habitsCompleted = $habitModel->getWeeklyHabitProgress($userid);
+
+$weeklyProgress = [
+    'monday' => 0,
+    'tuesday' => 0,
+    'wednesday' => 0,
+    'thursday' => 0,
+    'friday' => 0,
+    'saturday' => 0,
+    'sunday' => 0
+];
+
+$weekDaysGraph = [
+    'monday'    => date('Y-m-d', strtotime('monday this week')),
+    'tuesday'   => date('Y-m-d', strtotime('tuesday this week')),
+    'wednesday' => date('Y-m-d', strtotime('wednesday this week')),
+    'thursday'  => date('Y-m-d', strtotime('thursday this week')),
+    'friday'    => date('Y-m-d', strtotime('friday this week')),
+    'saturday'  => date('Y-m-d', strtotime('saturday this week')),
+    'sunday'    => date('Y-m-d', strtotime('sunday this week'))
+];
+
+foreach($habitsCompleted as $habitCompleted) {
+    foreach ($weekDaysGraph as $day => $date) {
+    if ($habitCompleted["log_date"] == $date) {
+        $weeklyProgress[$day]++;
+    }
+
+    }
+}
+
+
 
 
 
@@ -62,14 +94,18 @@ case 'habitCase':
       <link rel="stylesheet" href="./assets/css/dashboardHeader.css">
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/tasks.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <title>Document</title>
 </head>
 <body>
 <?php require_once '../app/views/partials/dashboardHeader.php';?>
-<?php if (isset($_SESSION['notificationMessage'])) {foreach ($_SESSION['notificationMessage'] as $notificiation) {
-    echo "<span>" . $notificiation . "</span>";
-}unset($_SESSION['notificationMessage']);
-}  ?>
+<?php // Show notifications and clear them afterwards
+    if(!empty($_SESSION['notifications'])) {
+        foreach($_SESSION['notifications'] as $notification) {
+            ?><p class="<?php echo $notification['type']?>"><?=$notification['message']?></p><?php
+         } 
+    } unset ($_SESSION['notifications']); 
+?>
 <div class="habitNav">
     <div class="habitNavWrapOne">
     <h1>Habits</h1>
@@ -261,6 +297,24 @@ $icon = './assets/images/gym.png';
     </form>
 </section>
 </div>
+
+<section class="habitGraph">
+    <div class="habitGraphHeader">
+        <div>
+            <h2>Weekly Progress</h2>
+            <p>Track your habit completion throughout the week.</p>
+        </div>
+
+        <select name="period" id="graphPeriod">
+            <option value="week">This week</option>
+            <option value="month">This month</option>
+        </select>
+    </div>
+
+    <div class="habitGraphContainer">
+        <canvas id="habitChart"></canvas>
+    </div>
+</section>
 </body>
 </html>
 
@@ -274,6 +328,7 @@ TO DO:
 -->
 
 <script>
+const weeklyProgress = <?php echo json_encode(array_values($weeklyProgress)); ?>;
 function showPopup() {
     var element = document.getElementById("popup");
     element.classList.add("popupActive");
@@ -283,4 +338,44 @@ function removePopup() {
     var element = document.getElementById("popup");
     element.classList.remove("popupActive");
 }
+
+
+const ctx = document.getElementById('habitChart');
+
+new Chart(ctx, {
+    type: 'bar',
+
+    data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+
+        datasets: [{
+            label: 'Completed habits',
+            data: weeklyProgress,
+            backgroundColor: '#067d18',
+            borderRadius: 6,
+            barThickness: 25
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
 </script>

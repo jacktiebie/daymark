@@ -40,10 +40,13 @@ $averages = $dailyCheckinsModel->getDailyCheckinAverages($userid);
 <body>
     
 <?php require_once '../app/views/partials/dashboardHeader.php';
-if (isset($_SESSION['notificationMessage'])) {foreach ($_SESSION['notificationMessage'] as $notificiation) {
-    echo "<span>" . $notificiation . "</span>";
-}unset($_SESSION['notificationMessage']);
-}  
+// Show notifications and clear them afterwards
+    if(!empty($_SESSION['notifications'])) {
+        foreach($_SESSION['notifications'] as $notification) {
+            ?><p class="<?php echo $notification['type']?>"><?=$notification['message']?></p><?php
+         } 
+    } unset ($_SESSION['notifications']); 
+
 
 if (!$alreadyCheckedIn) {
 ?>

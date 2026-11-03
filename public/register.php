@@ -42,6 +42,14 @@ $_SESSION['registerErrors'][] = "De wachtwoorden komen niet overeen";
 </head>
 <body>
 <?php require_once '../app/views/partials/nav.php';?>
+<?php 
+// Show notifications and clear them afterwards
+    if(!empty($_SESSION['notifications'])) {
+        foreach($_SESSION['notifications'] as $notification) {
+            ?><p class="<?php echo $notification['type']?>"><?=$notification['message']?></p><?php
+         } 
+    } unset ($_SESSION['notifications']); 
+?>
    <div class="wrapper">
     <h1>Registreren</h1>
     <form action="register.php" method="POST">

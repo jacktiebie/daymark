@@ -55,12 +55,11 @@ $steps = [
 
 <?php
 // Show notifications and clear them afterwards
-if (isset($_SESSION['notificationMessage'])) {
-    foreach ($_SESSION['notificationMessage'] as $notification) {
-        echo "<span>" . $notification . "</span>";
-    }
-    unset($_SESSION['notificationMessage']);
-}
+    if(!empty($_SESSION['notifications'])) {
+        foreach($_SESSION['notifications'] as $notification) {
+            ?><p class="<?php echo $notification['type']?>"><?=$notification['message']?></p><?php
+         } 
+    } unset ($_SESSION['notifications']); 
 ?>
 
 <main>

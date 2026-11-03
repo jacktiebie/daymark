@@ -225,14 +225,8 @@ if (isset($_SESSION['notificationMessage'])) {
         </div>
 
 
-<<<<<<< HEAD
-        <!-- CHECK-IN -->
-        <!-- CHECK-IN -->
-<div class="dashboardCard checkinCard">
-=======
         <!-- DAILY CHECK-IN -->
         <div class="dashboardCard checkinCard">
->>>>>>> aab9110b206c75e364b9a9ab39b366f57d7254aa
 
     <?php if ($alreadyCheckedIn): ?>
 

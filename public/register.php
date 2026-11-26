@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 //Checking if password is equal
     if ($passwordRepeat !== $password) {
 
-$_SESSION['registerErrors'][] = "De wachtwoorden komen niet overeen";
+$_SESSION['registerErrors'][] = "The passwords do not match";
             header('Location: register.php');
     exit;
     } else {
@@ -38,7 +38,7 @@ $_SESSION['registerErrors'][] = "De wachtwoorden komen niet overeen";
  <?php require_once '../app/css.php'; ?>
     <link rel="stylesheet" href="assets/css/auth.css">
 
-    <title>Registreren</title>
+    <title>Sign up</title>
 </head>
 <body>
 <?php require_once '../app/views/partials/nav.php';?>
@@ -51,16 +51,16 @@ $_SESSION['registerErrors'][] = "De wachtwoorden komen niet overeen";
     } unset ($_SESSION['notifications']); 
 ?>
    <div class="wrapper">
-    <h1>Registreren</h1>
+    <h1>Sign up</h1>
     <form action="register.php" method="POST">
         <!-- I include an svg icon that can be assesed in the images folder for the label -->
         <div>
             <label for="firstName"><img src="assets/images/personIcon.svg" alt="Persoon Icoon"></label>
-            <input type="text" name="firstName" id="firstName" placeholder="Voornaam" required>
+            <input type="text" name="firstName" id="firstName" placeholder="First name" required>
         </div>
         <div>
             <label for="lastName"><img src="assets/images/personIcon.svg" alt="Persoon Icoon"></label>
-            <input type="text" name="lastName" id="lastName" placeholder="Achternaam" required>
+            <input type="text" name="lastName" id="lastName" placeholder="Last name" required>
         </div>
         <div>
             <label for="email"><span>@</span></label>
@@ -68,11 +68,11 @@ $_SESSION['registerErrors'][] = "De wachtwoorden komen niet overeen";
         </div>
         <div>
             <label for="password"><img src="assets/images/lockIcon.svg" alt="Slotje icoon"></label>
-            <input type="password" name="password" id="password" placeholder="Wachtwoord" required>
+            <input type="password" name="password" id="password" placeholder="Password" required>
         </div>
         <div>
             <label for="passwordRepeat"><img src="assets/images/lockIcon.svg" alt="Slotje icoon"></label>
-            <input type="password" name="passwordRepeat" id="passwordRepeat" placeholder="Wachtwoord herhalen" required>
+            <input type="password" name="passwordRepeat" id="passwordRepeat" placeholder="Repeat password" required>
         </div>
            <?php
 if (isset($_SESSION['registerErrors'])) {foreach ($_SESSION['registerErrors'] as $error) {
@@ -80,9 +80,9 @@ if (isset($_SESSION['registerErrors'])) {foreach ($_SESSION['registerErrors'] as
 }unset($_SESSION['registerErrors']);
 }
            ?>
-        <button type="submit">Account Aanmaken</button>
+        <button type="submit">Create account</button>
     </form>
-    <p>Heb je al een accunt? <a href="login.php">Login</a></p>
+    <p>Already have an account? <a href="login.php">Login</a></p>
    </div> 
   
 </body>

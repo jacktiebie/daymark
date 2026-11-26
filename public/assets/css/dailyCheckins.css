@@ -1,6 +1,6 @@
 /* ==================== PAGINA ==================== */
 .formWrap, .dailyCheckinsResult {
-    overflow: hidden; /* formulier staat naast je zwevende sidebar */
+    overflow: hidden; /* the form sits next to the floating sidebar */
     padding: 2rem 3rem;
     margin-left: 15rem;
 }

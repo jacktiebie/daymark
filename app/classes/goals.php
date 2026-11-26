@@ -34,7 +34,7 @@ Class Goals
 
     $_SESSION['notifications'][] = [
         'type' => 'success',
-        'message' => 'Goal succesvol toegevoegd'
+        'message' => 'Goal added successfully'
     ];
    $goal_id = $this->pdo->lastInsertId();
     $this->checkStatus($target, $current, $goal_id);
@@ -75,7 +75,7 @@ Class Goals
     $this->checkStatus($target, $current, $goal_id);
     $_SESSION['notifications'][] = [
         'type' => 'success',
-        'message' => 'Goal succesvol aangepast'
+        'message' => 'Goal updated successfully'
     ];
 
     header("Location: goals.php");
@@ -90,16 +90,16 @@ Class Goals
     if (empty($title)) {
         $_SESSION['notifications'][] = [
             'type' => 'error',
-            'message' => 'Titel is leeg'
+            'message' => 'Title is empty'
         ];
         header("Location: goals.php");
         exit();       
     }
-        //Targert not empty
+        //Unit not empty
     if (empty($unit)) {
         $_SESSION['notifications'][] = [
             'type' => 'error',
-            'message' => 'Unit is leeg'
+            'message' => 'Unit is empty'
         ];
         header("Location: goals.php");
         exit();       
@@ -108,7 +108,7 @@ Class Goals
     if ($target <= 0) {
         $_SESSION['notifications'][] = [
             'type' => 'error',
-            'message' => 'Target is 0 of lager'
+            'message' => 'Target must be greater than 0'
         ];
           header("Location: goals.php");
         exit();      
@@ -117,7 +117,7 @@ Class Goals
     if ($current > $target) {
         $_SESSION['notifications'][] = [
             'type' => 'warning',
-            'message' => 'Current value groter dan target'
+            'message' => 'Current value is greater than target'
         ];
         header("Location: goals.php");
         exit();  
@@ -125,7 +125,7 @@ Class Goals
     if ($current < 0) {
     $_SESSION['notifications'][] = [
         'type' => 'error',
-        'message' => 'Current value kan niet negatief zijn'
+        'message' => 'Current value cannot be negative'
     ];
     header("Location: goals.php");
     exit();
@@ -133,7 +133,7 @@ Class Goals
 if ($due_date < date('Y-m-d')) {
     $_SESSION['notifications'][] = [
         'type' => 'warning',
-        'message' => 'Due date kan niet in het verleden liggen'
+        'message' => 'Due date cannot be in the past'
     ];
     header("Location: goals.php");
     exit();
@@ -186,7 +186,7 @@ public function deleteGoal($goal_id, $userid)
 
     $_SESSION['notifications'][] = [
         'type' => 'success',
-        'message' => 'Goal succesvol verwijderd'
+        'message' => 'Goal deleted successfully'
     ];
 
     header("Location: goals.php");

@@ -1,5 +1,6 @@
 <?php
 require_once '../app/bootstrap.php';
+requireLogin();
 require_once '../app/classes/goals.php';
 
 $userid = $_SESSION["user_id"];
@@ -148,9 +149,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ?>
             <form method="GET">
                 <select name="status" onchange="this.form.submit()">
-                    <option value="all" <?= $status == 'all' ? 'selected' : '' ?>>Alle goals</option>
-                    <option value="new" <?= $status == 'new' ? 'selected' : '' ?>>Nieuw</option>
-                    <option value="old" <?= $status == 'old' ? 'selected' : '' ?>>Oud</option>
+                    <option value="all" <?= $status == 'all' ? 'selected' : '' ?>>All goals</option>
+                    <option value="new" <?= $status == 'new' ? 'selected' : '' ?>>Newest</option>
+                    <option value="old" <?= $status == 'old' ? 'selected' : '' ?>>Oldest</option>
                     <option value="active" <?= $status == 'active' ? 'selected' : '' ?>>Active</option>
                     <option value="completed" <?= $status == 'completed' ? 'selected' : '' ?>>Completed</option>
                 </select>
@@ -212,11 +213,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="bottomLeftWrapText">
 
-                        <h4><?php echo $goal['title']; ?></h4>
+                        <h4><?php echo htmlspecialchars($goal['title']); ?></h4>
 
-                        <p><?php echo $goal['description']; ?></p>
+                        <p><?php echo htmlspecialchars($goal['description']); ?></p>
 
-                        <?php echo $goal['current_value'] ?><?php echo " /" ?> <?php echo $goal['target_value'] ?> <?php echo $goal['unit'] ?>
+                        <?php echo $goal['current_value'] ?><?php echo " /" ?> <?php echo $goal['target_value'] ?> <?php echo htmlspecialchars($goal['unit']) ?>
                         <?php $currentCompletedPercentage = $goal['current_value'] / $goal['target_value'] * 100; ?>
 
                         <div class="progressBar">
@@ -263,7 +264,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="bottomRightQuote">
                 <p class="bottomRightQuoteSubtitle">Progress. not perfection</p>
-                <h2>"A little progress each days adds up to big results."</h2>
+                <h2>"A little progress each day adds up to big results."</h2>
             </div>
 
         </div>
@@ -282,14 +283,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     type="text"
                     name="title"
                     id="goalTitle"
-                    value="<?= $selectedGoal['title'] ?? '' ?>">
+                    value="<?= htmlspecialchars($selectedGoal['title'] ?? '') ?>">
 
                 <label for="goalDescription">Description</label>
                 <input
                     type="text"
                     name="description"
                     id="goalDescription"
-                    value="<?= $selectedGoal['description'] ?? '' ?>">
+                    value="<?= htmlspecialchars($selectedGoal['description'] ?? '') ?>">
 
                 <div class="goalInputRow">
 
@@ -317,7 +318,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             type="text"
                             name="unit"
                             id="unit"
-                            value="<?= $selectedGoal['unit'] ?? '' ?>"
+                            value="<?= htmlspecialchars($selectedGoal['unit'] ?? '') ?>"
                             placeholder="kg, days, pages...">
                     </div>
 

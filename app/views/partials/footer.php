@@ -3,10 +3,10 @@
 <img src="./assets/images/logo.svg" alt="logo" class="logo">
 </div>
 <div class="footerItem">
-<a href="">Over Ons</a>
+<a href="">About us</a>
 <a href="">Contact</a>
-<a href="">Retournering</a>
-<a href="">BTW Gegevens</a>
+<a href="">Privacy</a>
+<a href="">Terms</a>
 </div>
 <div class="footerItem">
     <a href=""><img src="./assets/images/youtubeIcon.svg" alt=""></a>

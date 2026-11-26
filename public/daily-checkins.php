@@ -1,5 +1,6 @@
 <?php
 require_once '../app/bootstrap.php';
+requireLogin();
 require_once '../app/classes/dailyCheckins.php';
 $userid = $_SESSION["user_id"];
 $dailyCheckinsModel = new dailyCheckin($pdo);
@@ -7,10 +8,10 @@ $dailyCheckinsModel = new dailyCheckin($pdo);
 $dailyCheckinsResults = $dailyCheckinsModel->getDailyCheckin($userid);
 
 
-// Heeft de gebruiker vandaag al een check-in gedaan?
+// Has the user already done a check-in today?
 $alreadyCheckedIn = false;
 if (!empty($dailyCheckinsResults)) {
-    $latest = $dailyCheckinsResults[0]; // nieuwste door ORDER BY DESC
+    $latest = $dailyCheckinsResults[0]; // newest one, because of ORDER BY DESC
     $alreadyCheckedIn = date('Y-m-d', strtotime($latest['created_at'])) === date('Y-m-d');
 }
 
@@ -35,7 +36,7 @@ $averages = $dailyCheckinsModel->getDailyCheckinAverages($userid);
       <link rel="stylesheet" href="./assets/css/dashboardHeader.css">
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/dailyCheckins.css">
-    <title>Document</title>
+    <title>Daily Check-in</title>
 </head>
 <body>
     
@@ -291,11 +292,11 @@ if (!$alreadyCheckedIn) {
 $nummer = count($dailyCheckinsResults);
 foreach ($dailyCheckinsResults as $checkin) {
     $dateToday = date('d-m-Y');
-    $dag = date('d-m-Y', strtotime($checkin['created_at']));
+    $day = date('d-m-Y', strtotime($checkin['created_at']));
 ?>
 <div class="dailyCheckinsResult">
     <div class="dailyNumber dailyResult"><h3>Check-in</h3><p>#<?php echo $nummer--; ?></p></div>
-    <div class="dailyDate dailyResult"><h3>Dag</h3><p><?php echo $dag; ?></p></div>
+    <div class="dailyDate dailyResult"><h3>Day</h3><p><?php echo $day; ?></p></div>
     <div class="overallDay dailyResult"><h3>Overall Day:</h3><p><?php echo $checkin['overall_day']; ?></p></div>
     <div class="dailyMood dailyResult"><h3>Feeling Today</h3><p><?php echo $checkin['mood']; ?></p></div>
     <div class="dailyEnergy dailyResult"><h3>Energy Level</h3><p><?php echo $checkin['energy']; ?></p></div>

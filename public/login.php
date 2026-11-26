@@ -32,13 +32,13 @@ $auth->loginUsers($email, $password);
         <form action="" method="post">
             <div>
                 <label for="email"><span>@</span></label>
-                <input type="email" name="email" id="email" placeholder="email" required>
+                <input type="email" name="email" id="email" placeholder="Email" required>
             </div>
             <div>
                 <label for="password"><img src="assets/images/lockIcon.svg" alt="Lock Icoon"></label>
-                <input type="password" name="password" id="password" placeholder="Wachtwoord" required>
+                <input type="password" name="password" id="password" placeholder="Password" required>
             </div>
-            <button type="submit">Inloggen</button>
+            <button type="submit">Log in</button>
         </form>
     </div>
 </body>

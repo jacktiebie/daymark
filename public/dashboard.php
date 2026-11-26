@@ -3,6 +3,7 @@
 // SETUP
 // ============================================================
 require_once '../app/bootstrap.php';
+requireLogin();
 require_once '../app/classes/auth.php';
 require_once '../app/classes/dailyCheckins.php';
 require_once '../app/classes/goals.php';
@@ -121,7 +122,7 @@ if ($hour < 12) {
 <?php require_once '../app/views/partials/dashboardHeader.php'; ?>
 
 <?php
-// Show notifications (e.g. "Habit is gelogd") and clear them afterwards
+// Show notifications (e.g. "Habit checked off") and clear them afterwards
 // Show notifications and clear them afterwards
     if(!empty($_SESSION['notifications'])) {
         foreach($_SESSION['notifications'] as $notification) {

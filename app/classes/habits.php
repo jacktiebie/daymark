@@ -42,15 +42,15 @@ class Habits
     public function validateHabit($title, $description, $frequency)
     {
         // Check if the frequency is too high
-        if ($frequency > 8) {
-            $this->addNotification('warning', 'Frequency is te hoog');
+        if ($frequency > 7) {
+            $this->addNotification('warning', 'Frequency is too high (max 7 per week)');
             header("Location: tasks.php");
             exit();
         }
 
         // Check if the frequency is too low
         if ($frequency < 1) {
-            $this->addNotification('warning', 'Frequency is te laag');
+            $this->addNotification('warning', 'Frequency is too low (min 1 per week)');
             header("Location: tasks.php");
             exit();
         }
@@ -66,7 +66,7 @@ class Habits
         $stmt->execute([$userid, $title, $description, $frequency, $iconChoice, $created_at]);
 
         // Show a success notification
-        $this->addNotification('success', 'Habit succesvol aangemaakt');
+        $this->addNotification('success', 'Habit created successfully');
     }
 
     // Get all habits that belong to the current user
@@ -83,15 +83,31 @@ class Habits
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Delete a habit from the database
-    public function deleteHabit($habit_id)
+    // Check if a habit belongs to the given user
+    public function isOwner($habit_id, $userid): bool
     {
-        $sql = "DELETE FROM habits WHERE id = ?";
+        $sql = "SELECT id FROM habits WHERE id = ? AND user_id = ?";
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$habit_id]);
+        $stmt->execute([$habit_id, $userid]);
+
+        return $stmt->fetch() !== false;
+    }
+
+    // Delete a habit from the database (only if it belongs to the user)
+    public function deleteHabit($habit_id, $userid)
+    {
+        $sql = "DELETE FROM habits WHERE id = ? AND user_id = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$habit_id, $userid]);
+
+        // rowCount() is 0 when the habit does not exist or belongs to someone else
+        if ($stmt->rowCount() === 0) {
+            $this->addNotification('error', 'Habit not found');
+            return;
+        }
 
         // Show a success notification
-        $this->addNotification('success', 'Habit succesvol verwijderd');
+        $this->addNotification('success', 'Habit deleted successfully');
     }
 
     // Check if a habit log already exists for a specific date
@@ -109,8 +125,14 @@ class Habits
     }
 
     // Toggle a habit between completed and not completed
-    public function habitCompleted($habit_id, $habit_date)
+    public function habitCompleted($habit_id, $habit_date, $userid)
     {
+        // Only allow the owner of the habit to (un)complete it
+        if (!$this->isOwner($habit_id, $userid)) {
+            $this->addNotification('error', 'Habit not found');
+            return;
+        }
+
         // Check if a log already exists
         $log = $this->findHabit($habit_id, $habit_date);
 
@@ -120,7 +142,7 @@ class Habits
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([$habit_id, $habit_date]);
 
-            $this->addNotification('success', 'Habit succesvol afgevinkt');
+            $this->addNotification('success', 'Habit checked off');
 
         // If the habit is already completed, remove the habit log
         } else {
@@ -128,7 +150,7 @@ class Habits
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([$habit_id, $habit_date]);
 
-            $this->addNotification('success', 'Habit afvinken ongedaan gemaakt');
+            $this->addNotification('success', 'Habit unchecked');
         }
     }
 

@@ -7,13 +7,13 @@
 <li>
 <a href="./index.php">Home</a></li>
 <li>
-<a href="">Hoe Werkt Het</a>
+<a href="">How it works</a>
 </li>
 <li>
 <a href="">Lorem Ipsum</a>
 </li>
 <li>
-<a href="">Contct</a>
+<a href="">Contact</a>
 </li>
 </ul>
 </div>
@@ -22,10 +22,10 @@
         
     ?> 
     <a href="./dashboard.php" class="navLogin">Dashboard</a>
-    <a href="./logout.php" class="navRegister">Uitloggen</a> <?php
+    <a href="./logout.php" class="navRegister">Log out</a> <?php
     } else { ?>
-    <a href="./login.php" class="navLogin">Inloggen</a>
-    <a href="./register.php" class="navRegister">Registreren</a>
+    <a href="./login.php" class="navLogin">Log in</a>
+    <a href="./register.php" class="navRegister">Sign up</a>
     <?php } ?>
 </div>
 

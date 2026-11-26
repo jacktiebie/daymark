@@ -1,11 +1,12 @@
 <?php
 require_once '../app/bootstrap.php';
+requireLogin();
 require_once '../app/classes/habits.php';
 $userid = $_SESSION["user_id"];
 $habitModel = new Habits($pdo);
 
 $class = "Daycircle";
-$weekDays = ["Monday", "Tuesday", "Wensday", "Thursday", "Friday", "Saturday", "Sunday"];
+$weekDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 //Retrieving current dates
 //create a loop with i+ 
@@ -73,13 +74,13 @@ case 'create':
     break;
  case 'delete':
   $habit_id = $_POST['habit_id'];
-        $habitModel->deleteHabit($habit_id);
+        $habitModel->deleteHabit($habit_id, $userid);
         echo "<meta http-equiv='refresh' content='0'>";
         break;
 case 'habitCase':
   $habit_id = $_POST['habit_id'];
     $habit_date = $_POST['habit_date'];
-    $habitModel->habitCompleted($habit_id, $habit_date);
+    $habitModel->habitCompleted($habit_id, $habit_date, $userid);
     echo "<meta http-equiv='refresh' content='0'>";
 }
 
@@ -95,7 +96,7 @@ case 'habitCase':
     <link rel="stylesheet" href="./assets/css/global.css">
     <link rel="stylesheet" href="./assets/css/tasks.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <title>Document</title>
+    <title>Habits</title>
 </head>
 <body>
 <?php require_once '../app/views/partials/dashboardHeader.php';?>
@@ -156,8 +157,8 @@ $icon = './assets/images/gym.png';
         <div class="flexWrapOne">
     <img class="habitsItemsImg" src="<?php echo $icon ?>" alt="Icon">
     <div class="habitsItemsWrap">
-    <h3><?php echo $habit['title']; ?></h3>
-    <p><?php echo $habit['description']; ?></p>
+    <h3><?php echo htmlspecialchars($habit['title']); ?></h3>
+    <p><?php echo htmlspecialchars($habit['description']); ?></p>
     
     </div>
     </div>
@@ -247,11 +248,11 @@ $icon = './assets/images/gym.png';
     <section class="habitsAdd">
     <form action="" method="post">
         <input type="hidden" name="userID">
-        <label for="title">Titel</label>
+        <label for="title">Title</label>
         <input type="text" name="title" id="title">
-        <label for="description">Beschrijving</label>
+        <label for="description">Description</label>
         <input type="text" name="description" id="description">
-        <label for="frequency">Hoeveel x per week</label>
+        <label for="frequency">Times per week (1-7)</label>
         <input type="number" name="frequency"  id="frequency">
 <div class="habitImageField">
     <label>Choose an icon</label>
@@ -292,8 +293,8 @@ $icon = './assets/images/gym.png';
 
     </div>
 </div>
-<button type="submit" name="action" value="create">Toevoegen</button>
-<button type ="submit" name="action" value="back" onclick="removePopup()">Terug</button>
+<button type="submit" name="action" value="create">Add habit</button>
+<button type ="submit" name="action" value="back" onclick="removePopup()">Back</button>
     </form>
 </section>
 </div>

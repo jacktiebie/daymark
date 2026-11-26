@@ -44,7 +44,7 @@ class Auth
     private function validatePassword(string $password)
     {
         if (!preg_match("/^(?=.*\d)(?=.*[^a-zA-Z0-9]).{6,}$/", $password)) {
-            $this->addNotification('warning', 'Wachtwoord is niet veilig genoeg');
+            $this->addNotification('warning', 'Password is not strong enough');
             header('Location: http://localhost:8000/register.php');
             exit();
         }
@@ -60,7 +60,7 @@ class Auth
         $emailDuplicate = $stmt->fetch();
 
         if ($emailDuplicate) {
-            $this->addNotification('warning', 'Email is al in gebruik');
+            $this->addNotification('warning', 'Email is already in use');
             header('Location: http://localhost:8000/register.php');
             exit();
         }
@@ -75,7 +75,7 @@ class Auth
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$firstName, $lastName, $email, $hashedPassword]);
 
-        $this->addNotification('success', 'Je account is aangemaakt!');
+        $this->addNotification('success', 'Your account has been created!');
 
         header('Location: http://localhost:8000/index.php');
         exit();
@@ -96,7 +96,7 @@ class Auth
 
         // Check whether the user exists and the password is correct
         if (!$result || !password_verify($password, $result['password'])) {
-            $this->addNotification('error', 'E-mailadres of wachtwoord is onjuist');
+            $this->addNotification('error', 'Email or password is incorrect');
 
             header('Location: http://localhost:8000/index.php');
             exit();
@@ -119,7 +119,7 @@ class Auth
         unset($_SESSION['user_id']);
         unset($_SESSION['first_name']);
 
-        $this->addNotification('success', 'Je bent uitgelogd!');
+        $this->addNotification('success', 'You have been logged out!');
 
         header('Location: http://localhost:8000/index.php');
         exit();

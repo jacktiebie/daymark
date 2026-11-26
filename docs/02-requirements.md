@@ -1,95 +1,135 @@
 # Requirements – Daymark
 
-## 1. Probleem
+## 1. Problem
 
-Veel mensen hebben verschillende persoonlijke doelen en gewoontes die ze willen verbeteren, maar hebben geen duidelijk overzicht van hun voortgang. Hierdoor is het lastig om bij te houden wat goed gaat, waar verbetering nodig is en of persoonlijke doelen daadwerkelijk worden behaald.
+Many people have personal goals and habits they want to improve, but they don't have a clear overview of their progress. This makes it hard to see what is going well, what needs improvement and whether personal goals are actually being reached.
 
-Daymark is gemaakt om gebruikers op één plek inzicht te geven in hun doelen, gewoontes en dagelijkse voortgang.
+Daymark gives users insight into their goals, habits and daily progress in one place.
 
-## 2. Doel van het product
+## 2. Product goal
 
-Het doel van Daymark is om gebruikers te helpen hun persoonlijke doelen en gewoontes overzichtelijk bij te houden.
+The goal of Daymark is to help users keep track of their personal goals and habits.
 
-De gebruiker kan onder andere:
+The user can, among other things:
 
-* persoonlijke doelen aanmaken en bijhouden;
-* gewoontes bijhouden;
-* dagelijkse check-ins invullen;
-* de eigen voortgang bekijken;
-* eerdere resultaten terugzien.
+* create and track personal goals;
+* track habits;
+* fill in daily check-ins;
+* view their own progress;
+* look back at earlier results.
 
-Het product moet eenvoudig en overzichtelijk blijven, zodat de gebruiker zonder veel uitleg de belangrijkste informatie kan vinden en aanpassen.
+The product should stay simple and clear, so the user can find and change the most important information without much explanation.
 
-## 3. Doelgroep
+## 3. Target audience
 
-Daymark richt zich op mensen die actief bezig zijn met persoonlijke ontwikkeling en hun dagelijkse gewoontes en doelen willen bijhouden.
+Daymark is aimed at people who are actively working on personal development and want to track their daily habits and goals.
 
-De belangrijkste doelgroep bestaat uit gebruikers die:
+The main target audience consists of users who:
 
-* persoonlijke doelen willen stellen;
-* hun voortgang willen bijhouden;
-* nieuwe gewoontes willen opbouwen;
-* meer inzicht willen krijgen in hun dagelijkse prestaties;
-* behoefte hebben aan een eenvoudig overzicht in plaats van meerdere losse apps of notities.
+* want to set personal goals;
+* want to track their progress;
+* want to build new habits;
+* want more insight into their daily performance;
+* need one simple overview instead of several separate apps or notes.
 
-## 4. Gebruikersbehoeften
+## 4. User needs
 
-Uit het probleem en de doelgroep volgen de volgende behoeften:
+The problem and the target audience lead to the following needs:
 
-* De gebruiker wil eenvoudig een account kunnen aanmaken.
-* De gebruiker wil veilig kunnen inloggen.
-* De gebruiker wil persoonlijke doelen kunnen aanmaken en aanpassen.
-* De gebruiker wil kunnen zien hoeveel voortgang er is gemaakt.
-* De gebruiker wil dagelijkse gewoontes kunnen bijhouden.
-* De gebruiker wil dagelijkse check-ins kunnen invullen.
-* De gebruiker wil belangrijke informatie op één dashboard kunnen bekijken.
-* De gebruiker wil een overzichtelijke en eenvoudige interface.
+* The user wants to create an account easily.
+* The user wants to log in securely.
+* The user wants to create and edit personal goals.
+* The user wants to see how much progress has been made.
+* The user wants to track daily habits.
+* The user wants to fill in daily check-ins.
+* The user wants to see important information on one dashboard.
+* The user wants a clear and simple interface.
 
-## 5. Functionele requirements
+## 5. Functional requirements
 
-### FASE 1 – MVP
+Status: ✅ = done, 🟡 = partly done, ⏳ = not built yet.
 
-**FR-01: Registreren**
-De gebruiker moet een account kunnen aanmaken.
+### Account
 
-**FR-02: Inloggen**
-De gebruiker moet kunnen inloggen met zijn of haar account.
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-01 | The user can create an account (the password is stored hashed). | ✅ |
+| FR-02 | The user can log in with email and password. | ✅ |
+| FR-03 | The user can log out. | ✅ |
+| FR-04 | Pages with personal data can only be opened after logging in. | ✅ |
 
-**FR-03: Uitloggen**
-De gebruiker moet kunnen uitloggen.
+### Dashboard
 
-**FR-04: To-Do aanmaken**
-De gebruiker moet een To-Do kunnen aanmaken.
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-05 | After logging in, the user sees a dashboard with an overview of their goals, today's habits, check-in and streak. | 🟡 (the check-in card still has a bug) |
+| FR-06 | The dashboard shows a progress chart. | ⏳ |
 
-**FR-05: To-Do bewerken**
-De gebruiker moet een bestaande To-Do kunnen bewerken.
+### Habits
 
-**FR-06: To-Do verwijderen**
-De gebruiker moet een bestaande To-Do kunnen verwijderen.
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-07 | The user can create a habit with a title, description, frequency (1–7 times per week) and icon. | ✅ |
+| FR-08 | The user can check off a habit for each day of the current week and undo it. | ✅ |
+| FR-09 | The user can delete a habit. | ✅ |
+| FR-10 | The user can edit a habit. | ⏳ |
+| FR-11 | The user sees a weekly chart with the number of completed habits per day. | ✅ |
+| FR-12 | The user sees per habit how often it was done this week compared to its frequency (e.g. 3 / 4). | ⏳ |
 
-**FR-07: Dashboard aanmaken**
-De gebruiker moet na het inloggen een dashboard kunnen bekijken met een overzicht van relevante persoonlijke informatie.
+### Goals
 
-## 6. Productkenmerken
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-13 | The user can create a goal with a target value, current value, unit and due date. | ✅ |
+| FR-14 | The user can edit a goal. | ✅ |
+| FR-15 | The user can delete a goal. | ✅ |
+| FR-16 | The user can filter goals (all, newest, oldest, active, completed). | ✅ |
+| FR-17 | The user sees the progress percentage per goal and in total. | ✅ |
 
-Het product moet:
+### Daily check-ins
 
-* overzichtelijk zijn;
-* eenvoudig te gebruiken zijn;
-* persoonlijke gegevens per gebruiker gescheiden houden;
-* een duidelijke navigatie hebben;
-* voortgang visueel kunnen weergeven;
-* geschikt zijn voor dagelijks gebruik.
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-18 | The user can fill in a daily check-in (mood, energy, productivity, sleep, note). | ✅ |
+| FR-19 | The user sees earlier check-ins and the averages. | ✅ |
+| FR-20 | The user sees a streak of consecutive days with a check-in. | ✅ |
 
-## 7. Prioriteiten
+### To-Do (from the first version of the requirements)
 
-De belangrijkste functionaliteiten voor de MVP zijn:
+| ID | Requirement | Status |
+| --- | --- | --- |
+| FR-21 | The user can create, edit and delete a To-Do. | ⏳ (no table or class yet) |
 
-1. Registreren en inloggen
-2. Persoonlijke gegevens opslaan
-3. Doelen en taken beheren
+## 6. Non-functional requirements
+
+| ID | Requirement |
+| --- | --- |
+| NFR-01 | User data is kept separate: every query filters on the logged-in user, and only your own data can be deleted or edited. |
+| NFR-02 | All database queries use prepared statements. |
+| NFR-03 | Text entered by users is shown with `htmlspecialchars()` (protection against XSS). |
+| NFR-04 | Passwords are stored with `password_hash()` and checked with `password_verify()`. |
+| NFR-05 | The user gets a clear message after a success or an error. |
+
+## 7. Product characteristics
+
+The product should:
+
+* be clear;
+* be easy to use;
+* keep personal data separate per user;
+* have clear navigation;
+* show progress visually;
+* be suitable for daily use.
+
+## 8. Priorities
+
+The most important features for the MVP are:
+
+1. Signing up and logging in
+2. Storing personal data
+3. Managing goals and habits
 4. Dashboard
-5. Voortgang kunnen bekijken
-6. Statistieken laten zien via php graph.
+5. Viewing progress
+6. Showing statistics with charts (Chart.js, with data from the database through PHP)
 
-Later kunnen aanvullende functionaliteiten worden toegevoegd, zoals uitgebreide statistieken, grafieken en verdere personalisatie.
+Later, more features can be added, such as more detailed statistics, To-Dos and more personalisation.

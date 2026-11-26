@@ -1,23 +1,19 @@
-# Daymark
+# Daymark – Concept
 
-## Probleem
+## Problem
 
-Veel mensen gebruiken verschillende apps voor hun
-taken, gewoontes, doelen en persoonlijke voortgang.
+Many people use different apps for their tasks, habits, goals and personal progress.
 
-Hierdoor ontbreekt één centraal overzicht van hun dagelijks leven.
+Because of this, they have no single overview of their daily life.
 
-## Oplossing
+## Solution
 
-Daymark is een persoonlijk dashboard waarin gebruikers
-hun dagelijkse taken, gewoontes, stemming en doelen kunnen bijhouden.
+Daymark is a personal dashboard where users can track their daily habits, mood and goals.
 
-## Doelgroep
+## Target audience
 
-Studenten en jonge professionals die hun persoonlijke
-ontwikkeling en dagelijkse structuur willen bijhouden.
+Students and young professionals who want to keep track of their personal development and daily structure.
 
-## Doel
+## Goal
 
-Een overzichtelijke webapplicatie maken waarin een gebruiker
-zijn belangrijkste dagelijkse informatie op één plek kan zien.
+Build a clear web application where a user can see their most important daily information in one place.

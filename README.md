@@ -1,66 +1,95 @@
 # Daymark
 
-Daymark is een persoonlijke webapplicatie waarmee je je doelen, gewoontes en dagelijkse voortgang kunt bijhouden.
+Daymark is a personal web application for tracking your goals, habits and daily progress.
 
-Het project is gemaakt met **PHP, MySQL/MariaDB, HTML, CSS en JavaScript**. Ik werk hierbij met **Object-Oriented Programming (OOP)** en een database om de gegevens van gebruikers op te slaan.
+The project is built with **PHP, MySQL/MariaDB, HTML, CSS and JavaScript**. It uses **Object-Oriented Programming (OOP)** and a database to store each user's data.
 
-## Wat kun je met Daymark?
+## What can you do with Daymark?
 
-Met Daymark kun je onder andere:
+With Daymark you can:
 
-* 🎯 Persoonlijke doelen aanmaken en bijhouden
-* ✅ Dagelijkse gewoontes registreren
-* 📊 Je voortgang bekijken
-* 📝 Dagelijkse check-ins invullen
-* 😊 Je stemming en energieniveau bijhouden
-* 😴 Je slaap en productiviteit registreren
-* 🔐 Inloggen en je eigen gegevens beheren
+* 🎯 Create and track personal goals
+* ✅ Create habits and check them off per day
+* 📊 See your progress on a dashboard and in charts
+* 📝 Fill in daily check-ins
+* 😊 Track your mood and energy
+* 😴 Track your sleep and productivity
+* 🔐 Log in and manage your own data
 
-## Technologieën
+## Technologies
 
-* **PHP** – Backend en applicatielogica
+* **PHP** – Backend and application logic
 * **MySQL / MariaDB** – Database
-* **HTML** – Structuur van de pagina's
-* **CSS** – Styling en layout
-* **JavaScript** – Interactieve onderdelen
-* **PDO** – Verbinding met de database
-* **OOP** – Classes en methods voor de PHP-applicatie
+* **HTML** – Page structure
+* **CSS** – Styling and layout
+* **JavaScript** – Interactive parts (pop-ups)
+* **Chart.js** – Charts
+* **PDO** – Database connection
+* **OOP** – Classes and methods for the PHP application
+
+## Installation (local)
+
+1. Install [XAMPP](https://www.apachefriends.org/) and start **MySQL**.
+2. In phpMyAdmin, create a database called `daymark` and import `daymark.sql`.
+3. If needed, change the login details in `app/classes/database.php` (default: `root` without a password).
+4. Start the PHP server from the `public` folder:
+
+   ```bash
+   cd public
+   C:\xampp\php\php.exe -S localhost:8000
+   ```
+
+5. Open <http://localhost:8000> and create an account.
+
+## Project structure
+
+```
+app/          Classes (OOP), bootstrap and reusable partials
+public/       Pages, CSS and images (the folder served by the web server)
+docs/         Documentation: concept, requirements, design, database, development log, testing, reflection
+daymark.sql   Database export
+```
+
+More details are in [docs/03-design.md](docs/03-design.md) and [docs/04-database.md](docs/04-database.md).
 
 ## Database
 
-Daymark maakt gebruik van een relationele database. De belangrijkste tabellen zijn:
+Daymark uses a relational database. The main tables are:
 
-* `users` – gebruikersgegevens
-* `goals` – persoonlijke doelen en voortgang
-* `habits` – dagelijkse gewoontes
-* `habit_logs` – bijgehouden gewoontes
-* `daily_checkins` – dagelijkse check-ins en resultaten
+* `users` – user accounts
+* `goals` – personal goals and progress
+* `habits` – habits
+* `habit_logs` – the days on which a habit was done
+* `daily_checkins` – daily check-ins and results
 
-De tabellen zijn gekoppeld aan een gebruiker via `user_id`, zodat iedere gebruiker zijn eigen gegevens kan beheren.
+The tables are linked to a user through `user_id`, so every user only manages their own data.
 
-## Wat heb ik geleerd?
+## What did I learn?
 
-Tijdens het maken van Daymark heb ik onder andere geleerd hoe ik:
+While building Daymark I learned how to:
 
-* Een PHP-applicatie met **OOP** kan opbouwen
-* Met **classes en methods** kan werken
-* Een PHP-applicatie met een database kan verbinden
-* SQL-query's kan schrijven en uitvoeren
-* Met **PDO** met een database kan communiceren
-* Gebruikersgegevens kan opslaan en ophalen
-* Sessions kan gebruiken voor login en gebruikersgegevens
-* CRUD-functionaliteiten kan maken
-* Een database kan ontwerpen met relaties tussen tabellen
+* Build a PHP application with **OOP**
+* Work with **classes and methods**
+* Connect a PHP application to a database
+* Write and run SQL queries
+* Communicate with a database using **PDO**
+* Store and retrieve user data
+* Use sessions for logging in and user data
+* Build CRUD features
+* Design a database with relationships between tables
+* Show data from the database in a chart (PHP → JSON → Chart.js)
+* Protect user data (login check, owner check, `htmlspecialchars`)
 
-## Nog te doen
+## To do
 
-Daymark is **nog in ontwikkeling**. Ik ben nog bezig met het uitbreiden en verbeteren van de applicatie. Ik wil onder andere nog:
+Daymark is **still in development**. I'm still extending and improving the application. Things I still want to do:
 
-* 📈 Meer statistieken en grafieken toevoegen
-* 🎨 De vormgeving en gebruikerservaring verder verbeteren
-* ✏️ Bestaande doelen en gewoontes verder uitbreiden en aanpassen
-* 📊 Meer inzicht geven in de voortgang van de gebruiker
-* 🔔 Notificaties verder uitbreiden
-* ⚙️ Verschillende onderdelen van de applicatie verder optimaliseren
+* 📈 Add a chart to the dashboard and more statistics
+* ✏️ Make habits editable
+* 🗄️ Add foreign keys and unique constraints to the database
+* 🎨 Improve the design and user experience
+* 📊 Give more insight into the user's progress
+* 🔔 Extend the notifications
+* ⚙️ Optimise different parts of the application
 
-Ik wil het project de komende tijd blijven uitbreiden en gebruiken om mijn kennis van **PHP, OOP, databases en webdevelopment** verder te ontwikkelen.
+I want to keep extending this project and use it to grow my knowledge of **PHP, OOP, databases and web development**.

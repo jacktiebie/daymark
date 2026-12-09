@@ -69,6 +69,41 @@ class Habits
         $this->addNotification('success', 'Habit created successfully');
     }
 
+    // Edit an existing habit (only if it belongs to the user)
+    public function editHabit($habit_id, string $title, string $description, $frequency, $iconChoice, $userid)
+    {
+        // Only allow the owner of the habit to edit it
+        if (!$this->isOwner($habit_id, $userid)) {
+            $this->addNotification('error', 'Habit not found');
+            return;
+        }
+
+        // Remove unnecessary spaces from the input data
+        $title = trim($title);
+        $description = trim($description);
+        $frequency = trim($frequency);
+
+        // Validate the habit data
+        $this->validateHabit($title, $description, $frequency);
+
+        // Store the current date and time
+        $updated_at = date("Y-m-d H:i:s");
+
+        $sql = "UPDATE habits
+                SET title = ?,
+                    description = ?,
+                    frequency = ?,
+                    icon = ?,
+                    updated_at = ?
+                WHERE id = ? AND user_id = ?";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$title, $description, $frequency, $iconChoice, $updated_at, $habit_id, $userid]);
+
+        // Show a success notification
+        $this->addNotification('success', 'Habit updated successfully');
+    }
+
     // Get all habits that belong to the current user
     public function getHabits($userid)
     {

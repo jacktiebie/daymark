@@ -55,11 +55,39 @@ foreach($habitsCompleted as $habitCompleted) {
     }
 }
 
+// How many times each habit was done this week: [habit_id => count]
+$weeklyCountPerHabit = [];
+foreach ($habitsCompleted as $habitCompleted) {
+    $id = $habitCompleted['habit_id'];
+    $weeklyCountPerHabit[$id] = ($weeklyCountPerHabit[$id] ?? 0) + 1;
+}
+
+// Stat: how many habits were checked off today
+$completedToday = 0;
+foreach ($habitsCompleted as $habitCompleted) {
+    if ($habitCompleted['log_date'] == date('Y-m-d')) {
+        $completedToday++;
+    }
+}
+
+// Stat: weekly completion % = done / planned (frequency) for all habits.
+// A habit done more often than planned only counts up to its frequency.
+$weeklyPlanned = 0;
+$weeklyDone = 0;
+foreach ($habits as $habit) {
+    $weeklyPlanned += (int) $habit['frequency'];
+    $weeklyDone += min($weeklyCountPerHabit[$habit['id']] ?? 0, (int) $habit['frequency']);
+}
+$weeklyPercentage = $weeklyPlanned > 0 ? round($weeklyDone / $weeklyPlanned * 100) : 0;
 
 
 
 
 
+
+
+// The habit that is being edited (null = popup is used to create a new habit)
+$selectedHabit = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -82,6 +110,25 @@ case 'habitCase':
     $habit_date = $_POST['habit_date'];
     $habitModel->habitCompleted($habit_id, $habit_date, $userid);
     echo "<meta http-equiv='refresh' content='0'>";
+    break;
+case 'edit':
+    // Find the clicked habit so the popup can be filled with its current values
+    $habit_id = $_POST['habit_id'];
+    foreach ($habits as $habit) {
+        if ($habit['id'] == $habit_id) {
+            $selectedHabit = $habit;
+        }
+    }
+    break;
+case 'editCurrentHabit':
+    $habit_id = $_POST['habit_id'];
+    $title = $_POST['title'];
+    $description = $_POST['description'];
+    $frequency = $_POST['frequency'];
+    $iconChoice = $_POST['image'];
+    $habitModel->editHabit($habit_id, $title, $description, $frequency, $iconChoice, $userid);
+    echo "<meta http-equiv='refresh' content='0'>";
+    break;
 }
 
 }
@@ -128,13 +175,13 @@ case 'habitCase':
     </div>
         <div class="habitStatsItems">
         <img src="./assets/images/drop.png" alt="">
-        <h2>?</h2>
-        <p>Lorem Ipsum</p>
+        <h2><?php echo $completedToday; ?></h2>
+        <p>Completed today</p>
     </div>
         <div class="habitStatsItems">
         <img src="./assets/images/drop.png" alt="">
-        <h2>?</h2>
-        <p>Lorem Ipsum</p>
+        <h2><?php echo $weeklyPercentage; ?>%</h2>
+        <p>Completed this week</p>
     </div>
 </section>
 <section class="habits">
@@ -163,7 +210,8 @@ $icon = './assets/images/gym.png';
     </div>
     </div>
     <div class="flexWrapTwo">
-        <p>🔥 <?php echo $habit['frequency']; ?> Expected Frequency</p>
+        <?php $doneThisWeek = $weeklyCountPerHabit[$habit['id']] ?? 0; ?>
+        <p>🔥 <?php echo $doneThisWeek; ?> / <?php echo (int) $habit['frequency']; ?> this week<?php echo $doneThisWeek >= $habit['frequency'] ? ' ✓' : ''; ?></p>
 
     <div class="habitWeek">
 <form class="habitDayForm" method="post">
@@ -229,7 +277,10 @@ $icon = './assets/images/gym.png';
     <div class="flexWrapThree">
     <div class="habitsItemsModifyWrap">
       
-    <a href=""><img src="./assets/images/pencil.png" class="habitItemsModify" alt=""></a>
+      <form method="post">
+        <input type="hidden" name="habit_id" value="<?php echo $habit['id'];?>">
+    <button type="submit" name="action" value="edit"><img src="./assets/images/pencil.png" class="habitItemsModify" alt="Edit"></button>
+</form>
       <form method="post">
         <input type="hidden" name="habit_id" value="<?php echo $habit['id'];?>">
     <button type="submit" name="action" value="delete"><img  src="./assets/images/trashCan.png" class="habitItemsModify" alt=""></button>
@@ -244,23 +295,24 @@ $icon = './assets/images/gym.png';
 </section>
 
 
-<div class="popup" id="popup">
+<!-- Popup for adding a habit, or editing one when $selectedHabit is set -->
+<div class="popup <?= $selectedHabit ? 'popupActive' : '' ?>" id="popup">
     <section class="habitsAdd">
     <form action="" method="post">
-        <input type="hidden" name="userID">
+        <input type="hidden" name="habit_id" value="<?= $selectedHabit['id'] ?? '' ?>">
         <label for="title">Title</label>
-        <input type="text" name="title" id="title">
+        <input type="text" name="title" id="title" value="<?= htmlspecialchars($selectedHabit['title'] ?? '') ?>">
         <label for="description">Description</label>
-        <input type="text" name="description" id="description">
+        <input type="text" name="description" id="description" value="<?= htmlspecialchars($selectedHabit['description'] ?? '') ?>">
         <label for="frequency">Times per week (1-7)</label>
-        <input type="number" name="frequency"  id="frequency">
+        <input type="number" name="frequency"  id="frequency" value="<?= htmlspecialchars($selectedHabit['frequency'] ?? '') ?>">
 <div class="habitImageField">
     <label>Choose an icon</label>
 
     <div class="habitImageOptions">
 
         <label class="habitImageOption">
-            <input type="radio" name="image" value="drop">
+            <input type="radio" name="image" value="drop" <?= ($selectedHabit['icon'] ?? '') === 'drop' ? 'checked' : '' ?>>
             <span class="habitImageCard">
                 <img src="./assets/images/drop.png" alt="Water">
                 <span>Water</span>
@@ -268,7 +320,7 @@ $icon = './assets/images/gym.png';
         </label>
 
         <label class="habitImageOption">
-            <input type="radio" name="image" value="gym">
+            <input type="radio" name="image" value="gym" <?= ($selectedHabit['icon'] ?? '') === 'gym' ? 'checked' : '' ?>>
             <span class="habitImageCard">
                 <img src="./assets/images/gym.png" alt="Gym">
                 <span>Gym</span>
@@ -276,7 +328,7 @@ $icon = './assets/images/gym.png';
         </label>
 
         <label class="habitImageOption">
-            <input type="radio" name="image" value="working">
+            <input type="radio" name="image" value="working" <?= ($selectedHabit['icon'] ?? '') === 'working' ? 'checked' : '' ?>>
             <span class="habitImageCard">
                 <img src="./assets/images/work.png" alt="Work">
                 <span>Work</span>
@@ -284,7 +336,7 @@ $icon = './assets/images/gym.png';
         </label>
 
         <label class="habitImageOption">
-            <input type="radio" name="image" value="meditate">
+            <input type="radio" name="image" value="meditate" <?= ($selectedHabit['icon'] ?? '') === 'meditate' ? 'checked' : '' ?>>
             <span class="habitImageCard">
                 <img src="./assets/images/meditate.png" alt="Meditate">
                 <span>Meditate</span>
@@ -293,7 +345,11 @@ $icon = './assets/images/gym.png';
 
     </div>
 </div>
+<?php if ($selectedHabit) { ?>
+<button type="submit" name="action" value="editCurrentHabit">Save habit</button>
+<?php } else { ?>
 <button type="submit" name="action" value="create">Add habit</button>
+<?php } ?>
 <button type ="submit" name="action" value="back" onclick="removePopup()">Back</button>
     </form>
 </section>
@@ -325,7 +381,6 @@ TO DO:
 - POP UP ADD HABIT 
 - ACTIVE HABITS + OTHER STATS
 - STYLING
-- EDIT HABIT
 -->
 
 <script>

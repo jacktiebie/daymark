@@ -277,7 +277,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <section class="goalsAdd">
 
             <form action="" method="post">
-<input type="hidden" name="goal_id" value="<?= $goal['id'] ?>">
+<input type="hidden" name="goal_id" value="<?= $selectedGoal['id'] ?? '' ?>">
                 <label for="goalTitle">Goal title</label>
                 <input
                     type="text"

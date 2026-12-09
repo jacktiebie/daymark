@@ -229,12 +229,13 @@ if ($hour < 12) {
         <!-- DAILY CHECK-IN -->
         <div class="dashboardCard checkinCard">
 
-    <?php if ($alreadyCheckedIn): ?>
+            <div class="cardHeader">
+                <div>
+                    <p>Daily Check-in</p>
+                    <h2>How was your day?</h2>
+                </div>
 
-                <?php if (!$alreadyCheckedIn) { ?>
-                    <!-- Not checked in yet: show the button -->
-                    <a href="./daily-checkins.php" class="dailyCheckinButton">Create your Daily Check-In</a>
-                <?php } else { ?>
+                <?php if ($alreadyCheckedIn) { ?>
                     <!-- Already checked in: show the score of today -->
                     <span class="checkinScore"><?php echo $latest['overall_day']; ?></span>
                 <?php } ?>
@@ -265,36 +266,20 @@ if ($hour < 12) {
                     </div>
 
                 </div>
+
+                <?php if (!empty($latest['note'])) { ?>
+                    <p class="checkinNote">
+                        "<?= htmlspecialchars($latest['note']) ?>"
+                    </p>
+                <?php } ?>
+
+            <?php } else { ?>
+                <!-- Not checked in yet: show the button -->
+                <p>You haven't completed your daily check-in yet.</p>
+                <a href="./daily-checkins.php" class="dailyCheckinButton">Create your Daily Check-In</a>
             <?php } ?>
 
         </div>
-
-        <?php if (!empty($dailyCheckinsResults[0]['note'])): ?>
-            <p class="checkinNote">
-                "<?= htmlspecialchars($dailyCheckinsResults[0]['note']) ?>"
-            </p>
-        <?php endif; ?>
-
-    <?php else: ?>
-
-        <div class="cardHeader">
-            <div>
-                <p>Daily Check-in</p>
-                <h2>How was your day?</h2>
-            </div>
-        </div>
-
-        <p>
-            You haven't completed your daily check-in yet.
-        </p>
-
-        <a href="dailyCheckin.php" class="checkinButton">
-            Go to Daily Check-in
-        </a>
-
-    <?php endif; ?>
-
-</div>
 
 
         <!-- ACTIVE GOALS (max 3 shown) -->

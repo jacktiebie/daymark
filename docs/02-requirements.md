@@ -62,7 +62,7 @@ Status: ✅ = done, 🟡 = partly done, ⏳ = not built yet.
 
 | ID | Requirement | Status |
 | --- | --- | --- |
-| FR-05 | After logging in, the user sees a dashboard with an overview of their goals, today's habits, check-in and streak. | 🟡 (the check-in card still has a bug) |
+| FR-05 | After logging in, the user sees a dashboard with an overview of their goals, today's habits, check-in and streak. | ✅ |
 | FR-06 | The dashboard shows a progress chart. | ⏳ |
 
 ### Habits
@@ -72,9 +72,9 @@ Status: ✅ = done, 🟡 = partly done, ⏳ = not built yet.
 | FR-07 | The user can create a habit with a title, description, frequency (1–7 times per week) and icon. | ✅ |
 | FR-08 | The user can check off a habit for each day of the current week and undo it. | ✅ |
 | FR-09 | The user can delete a habit. | ✅ |
-| FR-10 | The user can edit a habit. | ⏳ |
+| FR-10 | The user can edit a habit. | ✅ |
 | FR-11 | The user sees a weekly chart with the number of completed habits per day. | ✅ |
-| FR-12 | The user sees per habit how often it was done this week compared to its frequency (e.g. 3 / 4). | ⏳ |
+| FR-12 | The user sees per habit how often it was done this week compared to its frequency (e.g. 3 / 4). | ✅ |
 
 ### Goals
 

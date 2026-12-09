@@ -85,7 +85,6 @@ While building Daymark I learned how to:
 Daymark is **still in development**. I'm still extending and improving the application. Things I still want to do:
 
 * 📈 Add a chart to the dashboard and more statistics
-* ✏️ Make habits editable
 * 🗄️ Add foreign keys and unique constraints to the database
 * 🎨 Improve the design and user experience
 * 📊 Give more insight into the user's progress

@@ -220,7 +220,7 @@ if ($hour < 12) {
             </div>
 
             <?php if ($habitsTotal > 4) { ?>
-                <a href="./tasks.php">View all →</a>
+                <a href="./habits.php">View all →</a>
             <?php } ?>
 
         </div>

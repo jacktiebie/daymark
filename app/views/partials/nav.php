@@ -1,19 +1,16 @@
 <nav> 
     <div>
-<img src="assets/images/logo.svg" alt="Daymark logo" class="logo">
+<a href="./index.php"><img src="./assets/images/logo.png" alt="Daymark logo" class="logo"></a>
 </div>
 <div>
 <ul>
 <li>
 <a href="./index.php">Home</a></li>
 <li>
-<a href="">How it works</a>
+<a href="./index.php#features">Features</a>
 </li>
 <li>
-<a href="">Lorem Ipsum</a>
-</li>
-<li>
-<a href="">Contact</a>
+<a href="./index.php#how-it-works">How it works</a>
 </li>
 </ul>
 </div>

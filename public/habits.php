@@ -141,7 +141,7 @@ case 'editCurrentHabit':
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="stylesheet" href="./assets/css/dashboardHeader.css">
     <link rel="stylesheet" href="./assets/css/global.css">
-    <link rel="stylesheet" href="./assets/css/tasks.css">
+    <link rel="stylesheet" href="./assets/css/habits.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <title>Habits</title>
 </head>
@@ -234,42 +234,6 @@ $icon = './assets/images/gym.png';
     }
         ?>
         
-    <!--
-        <div class="habitDay">
-         <button type="submit" name="action" value="monday"><span class="dayCircle done"></span></button>
-            <span>M</span>
-        </div>
-
-        <div class="habitDay">
-            <button type="submit" name="action" value="tuesday"><span class="dayCircle done"></span></button>
-            <span>T</span>
-        </div>
-
-        <div class="habitDay">
-            <button type="submit" name="action" value="wensday"><span class="dayCircle done"></span></button>
-            <span>W</span>
-        </div>
-
-        <div class="habitDay">
-            <button type="submit" name="action" value="thursday"><span class="dayCircle"></span></button>
-            <span>T</span>
-        </div>
-
-        <div class="habitDay">
-            <button type="submit" name="action" value="friday"><span class="dayCircle"></span></button>
-            <span>F</span>
-        </div>
-
-        <div class="habitDay">
-            <button type="submit" name="action" value="saturday"><span class="dayCircle"></span></button>
-            <span>S</span>
-        </div>
-
-        <div class="habitDay">
-            <button type="submit" name="action" value="sunday"><span class="dayCircle"></span></button>
-            <span>S</span>
-        </div>
- -->
     
 </form>
     </div>
@@ -372,16 +336,7 @@ $icon = './assets/images/gym.png';
         <canvas id="habitChart"></canvas>
     </div>
 </section>
-</body>
-</html>
 
-<!-- 
-TO DO:
-- Habit Graph
-- POP UP ADD HABIT 
-- ACTIVE HABITS + OTHER STATS
-- STYLING
--->
 
 <script>
 const weeklyProgress = <?php echo json_encode(array_values($weeklyProgress)); ?>;
@@ -435,3 +390,5 @@ new Chart(ctx, {
 });
 
 </script>
+</body>
+</html>

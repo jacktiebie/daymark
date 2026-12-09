@@ -114,7 +114,7 @@ Build the habits page and log habits per day.
 ### Completed
 
 * Exported the database to `daymark.sql`
-* Create and delete habits (`tasks.php`)
+* Create and delete habits (`habits.php`)
 * `habit_logs` table: a habit can be checked off per date
 * Showing the dates of the current week (Monday to Sunday) with a loop
 * Clicking a day again removes the log (toggle)
@@ -218,4 +218,25 @@ Security improvements and updating the documentation.
 * Add the habit chart to the dashboard
 * Edit habit
 * Add foreign keys and `UNIQUE(habit_id, log_date)` to the database
+* Run the TODO tests in `06-testing.md`
+
+## 09-12-2026
+
+### Goal
+
+Finish the habits page, fix bugs and clean up the project.
+
+### Completed
+
+* Edit habit: the pencil button opens the pop-up filled with the current values (same pattern as goals)
+* Per habit: "x / frequency this week", plus the stats "Completed today" and "Completed this week"
+* Fixed: editing a goal changed the wrong goal (the pop-up used the id of the last goal in the list)
+* Fixed: the check-in card on the dashboard (broken HTML, duplicate `if`, wrong link)
+* Renamed `tasks.php` / `tasks.css` to `habits.php` / `habits.css`, so the name `tasks` is free for To-Dos
+* Navigation and footer: removed placeholder links, added Dashboard and Log out, fixed the logo and icon paths
+* Removed old commented-out code and the unused `footer.html` / `footer.css` test files
+
+### Next
+
+* Notes page
 * Run the TODO tests in `06-testing.md`

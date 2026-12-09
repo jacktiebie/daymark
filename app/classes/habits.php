@@ -44,14 +44,14 @@ class Habits
         // Check if the frequency is too high
         if ($frequency > 7) {
             $this->addNotification('warning', 'Frequency is too high (max 7 per week)');
-            header("Location: tasks.php");
+            header("Location: habits.php");
             exit();
         }
 
         // Check if the frequency is too low
         if ($frequency < 1) {
             $this->addNotification('warning', 'Frequency is too low (min 1 per week)');
-            header("Location: tasks.php");
+            header("Location: habits.php");
             exit();
         }
     }

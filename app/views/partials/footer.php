@@ -1,18 +1,15 @@
 <footer>
     <div class="footerItem">
-<img src="./assets/images/logo.svg" alt="logo" class="logo">
+<a href="./index.php"><img src="./assets/images/logo.png" alt="Daymark logo" class="logo"></a>
 </div>
 <div class="footerItem">
-<a href="">About us</a>
-<a href="">Contact</a>
-<a href="">Privacy</a>
-<a href="">Terms</a>
+<a href="./index.php#features">Features</a>
+<a href="./index.php#how-it-works">How it works</a>
+<a href="./login.php">Log in</a>
+<a href="./register.php">Sign up</a>
 </div>
 <div class="footerItem">
-    <a href=""><img src="./assets/images/youtubeIcon.svg" alt=""></a>
- <a href=""><img src="./assets/images/youtubeIcon.svg" alt=""></a>
-  <a href=""><img src="./assets/images/youtubeIcon.svg" alt=""></a>
-   <a href=""><img src="./assets/images/youtubeIcon.svg" alt=""></a>
+    <p>&copy; <?php echo date('Y'); ?> Daymark</p>
 </div>
 </footer>
 </body>

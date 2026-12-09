@@ -29,7 +29,7 @@ Result: **PASS**, **FAIL** or **TODO** (not tested yet).
 
 ### T-04: Open a page without logging in (FR-04)
 
-- **Input:** log out, then open `dashboard.php`, `tasks.php`, `goals.php` and `daily-checkins.php`
+- **Input:** log out, then open `dashboard.php`, `habits.php`, `goals.php` and `daily-checkins.php`
 - **Expected:** every page redirects the user to `login.php`.
 - **Actual:**
 - **Result:** TODO

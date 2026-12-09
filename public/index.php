@@ -44,8 +44,6 @@ $steps = [
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php require_once '../app/css.php'; ?>
     <link rel="stylesheet" href="./assets/css/index.css">
     <title>Daymark | Small steps. Bigger dreams.</title>
@@ -80,7 +78,7 @@ $steps = [
     </section>
 
     <!-- SECTION TWO: features -->
-    <section class="sectionTwo">
+    <section class="sectionTwo" id="features">
         <h2>Everything you need to stay on track.</h2>
         <p>Stop juggling notes, lists and apps. Daymark helps you plan, follow up and reflect, all in one place.</p>
 
@@ -99,7 +97,7 @@ $steps = [
     </section>
 
     <!-- SECTION THREE: how it works -->
-    <section class="sectionThree">
+    <section class="sectionThree" id="how-it-works">
         <p class="sectionLabel">How it works</p>
         <h2>Get started in three simple steps.</h2>
 

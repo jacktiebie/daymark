@@ -17,7 +17,7 @@ dayMark/
 │   ├── index.php             Landing page
 │   ├── register.php / login.php / logout.php
 │   ├── dashboard.php         Overview of the day
-│   ├── tasks.php             Habits + weekly chart
+│   ├── habits.php             Habits + weekly chart
 │   ├── goals.php             Goals
 │   ├── daily-checkins.php    Daily check-in
 │   └── assets/               CSS (one file per page) and images
@@ -73,14 +73,14 @@ Charts are made with **Chart.js** (loaded from a CDN). The data comes from the d
 MariaDB → PDO query in a class → PHP array → json_encode() → <script> → Chart.js
 ```
 
-Example: in `tasks.php`, `getWeeklyHabitProgress()` counts the completed habits per day of the current week. That becomes a bar chart (Mon–Sun).
+Example: in `habits.php`, `getWeeklyHabitProgress()` counts the completed habits per day of the current week. That becomes a bar chart (Mon–Sun).
 
 ## 6. Pages
 
 | Page | Content |
 | --- | --- |
 | Dashboard | Greeting based on the time of day, date, total goal progress, active and completed goals, today's habits (max. 4), today's check-in, check-in streak |
-| Habits (`tasks.php`) | Statistics, list of habits with a Mon–Sun week to check off, pop-up to add a habit (with icon), weekly chart |
+| Habits (`habits.php`) | Statistics, list of habits with a Mon–Sun week to check off, pop-up to add a habit (with icon), weekly chart |
 | Goals | Statistics, filter (all / newest / oldest / active / completed), progress bar per goal, create, edit and delete through a pop-up |
 | Daily check-in | Form with four scores and a note, averages, overview of earlier check-ins |
 
